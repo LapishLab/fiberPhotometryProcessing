@@ -1,4 +1,4 @@
-function [fitResult, mdl, gof] = fitGcIsoSlopes_public(gc,t,n)
+function [fitResult, mdl, gof] = fit_GcIso_Slopes(gc,t,n)
 gc = gc(:); % input must be column vectors
 t = t(:);
 

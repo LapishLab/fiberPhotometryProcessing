@@ -1,4 +1,4 @@
-function [gc_dF_F, iso_denoised_detrend, gc_fit] = preprocessFPGCaMP_public(gc, iso, fs, tm, noDetMotCorr, n) 
+function [gc_dF_F, iso_denoised_detrend, gc_fit] = preprocessFP_GCaMP(gc, iso, fs, tm, noDetMotCorr, n) 
 
 %% Filter
 [b,a] = butter(2, 10/(fs/2), "low");
@@ -6,9 +6,9 @@ gc_denoised = filtfilt(b, a, gc);
 iso_denoised = filtfilt(b, a, iso);
 
 %% Get rid of signal rundown - detrend -> makes signals trend up during recording
-gc_fit = fitGcIsoSlopes_public(gc_denoised, tm, n)';
+gc_fit = fit_GcIso_Slopes(gc_denoised, tm, n)';
 gc_denoised_detrend = gc_denoised - gc_fit; 
-iso_fit = fitGcIsoSlopes_public(iso_denoised, tm, n)';
+iso_fit = fit_GcIso_Slopes(iso_denoised, tm, n)';
 iso_denoised_detrend = iso_denoised - iso_fit; 
 
 %% Do motion correction 

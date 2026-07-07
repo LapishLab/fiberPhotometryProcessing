@@ -1,4 +1,4 @@
-function photoData = importTDT_GCaMP_public(photoPath)
+function photoData = import_TDT_GCaMP(photoPath)
 photoData = TDTbin2mat(photoPath);
 isoName = 'x415A';   % isosbestic/control
 gcName  = 'x465A';   % GCaMP
