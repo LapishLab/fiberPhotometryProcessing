@@ -1,28 +1,36 @@
 function [fitResult, mdl, gof] = fit_GcIso_Slopes(gc,t,n)
-gc = gc(:); % input must be column vectors
-t = t(:);
 
-if nargin < 3 || isempty(n) % checking input for slope
-    n = 1;
-end
+%fit_GcIso_Slopes = fit one or two slope photo-bleaching rundown
+
+%% Inputs
+%   gc = photometry signal as N-by-1 column vector
+%   t = time in seconds as an N-by-1 column vector
+%   n = fitting model:
+%       1 = single negative linear slope
+%       2 = continuous two-slope model with breakpoint at 30 seconds
+
+%% Outputs
+%   fitResult = fitted signal evaluated at each value of t
+%   mdl = MATLAB fitted-model object
+%   gof = goodness-of-fit statistics
 
 timeRange = t(end) - t(1);
-initialSlope = -abs((gc(end) - gc(1)) / timeRange); % estimate an initial negative slope
+initialSlope = -abs((gc(end) - gc(1)) / timeRange);
 
 %% Select fitting model
 switch n
 
-    case 1 % one-slope linear model
+    case 1 
         ft = fittype( ...
             @(m, b, x) m*x + b, ...
             'independent', 'x', ...
             'coefficients', {'m', 'b'});
         opts = fitoptions(ft);
         opts.StartPoint = [initialSlope, mean(gc, 'omitnan')];
-        opts.Lower = [-Inf, -Inf]; % constrain slope to be negative
+        opts.Lower = [-Inf, -Inf];
         opts.Upper = [0, Inf];
 
-    case 2 % two-slope continuous piecewise-linear mode with breakpoint at 30 secs
+    case 2 
         tb = 30;
         ft = fittype( ...
             @(m1, b1, m2, x) ...
@@ -32,18 +40,19 @@ switch n
             'coefficients', {'m1', 'b1', 'm2'});
         opts = fitoptions(ft);
         opts.StartPoint = [ ...
-            -abs((gc(end)-gc(1))/(t(end)-t(1))), ... % m1 < 0
-            mean(gc), ...                           % b1
-            -abs((gc(end)-gc(1))/(t(end)-t(1)))];   % m2 < 0
-        opts.Lower = [-Inf -Inf -Inf];  % constrain both slopes to be negative
-        opts.Upper = [ 0  Inf 0];
+            -abs((gc(end)-gc(1))/(t(end)-t(1))), ...
+            mean(gc), ...                          
+            -abs((gc(end)-gc(1))/(t(end)-t(1)))];   
         opts.Lower = [-Inf, -Inf, -Inf];
         opts.Upper = [0, Inf, 0];
+    
+    otherwise
+        error('n must be 1 or 2.')
 
 end
 
-[mdl, gof] = fit(t, gc, ft, opts); % fit piecewise linear
-fitResult = feval(mdl, t); % make time series
+[mdl, gof] = fit(t, gc, ft, opts);
+fitResult = feval(mdl, t); 
 
 end
 
