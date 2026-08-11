@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+.vscode/
+/med_classes/box01
+/med_classes/box01_DD_2_R
+/med_classes/box01_RAP_AR
+/med_classes/box05_TimmeVisual2CapVer3B
+*.asv
