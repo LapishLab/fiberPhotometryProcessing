@@ -194,7 +194,6 @@ DEPENDENCIES:
 - fit_GCiso_Slopes.m
 - IRLS_dFF.m
 - shadedErrorBar.m
-- any additional helper functions called by the preprocessing routines
 
 CURRENT PREPROCESSING SETTINGS:
 - Burn-in: 40 seconds
