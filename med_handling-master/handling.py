@@ -232,26 +232,90 @@ def process_session(
         med_table["time_difference_minutes"].abs()
     )
 
-    # Keep only files within the allowable matching window.
-    valid_med_table = med_table.loc[
-        med_table["absolute_difference_minutes"]
-        < MAX_TIME_DIFFERENCE_MINUTES
-    ].copy()
+    # Select valid MED files
+    # Normally, only MED files within 40 minutes of the fiber
+    # session are considered
+    # Known exception: 2026-07-15_15-09-51_fiberTAC_rat42
 
-    if valid_med_table.empty:
-        logging.warning(
-            "No MED file occurred within %d minutes of the session.\n"
-            "Session: %s\n"
-            "MED files checked:\n%s",
-            MAX_TIME_DIFFERENCE_MINUTES,
-            dir_path,
-            "\n".join(
-                f"  {row.path.name}: "
-                f"{row.absolute_difference_minutes:.2f} min"
-                for row in med_table.itertuples()
-            ),
+    session_name = dir_path.name
+
+    special_session_name = (
+        "2026-07-15_15-09-51_fiberTAC_rat42"
+    )
+
+    special_med_name = (
+        "!2026-07-15_16h26m.Subject 42"
+    )
+
+    if session_name == special_session_name:
+
+        print(
+            "\nKnown MED-file exception detected for "
+            f"{session_name}."
         )
-        return "failed"
+
+        # Search specifically for the manually confirmed MED file.
+        special_match_mask = med_table["path"].apply(
+            lambda path: special_med_name in Path(path).name
+        )
+
+        valid_med_table = med_table.loc[
+            special_match_mask
+        ].copy()
+
+        if valid_med_table.empty:
+
+            logging.warning(
+                "Confirmed MED file was not found for this session.\n"
+                "Session: %s\n"
+                "Expected MED file: %s\n"
+                "MED files checked:\n%s",
+                dir_path,
+                special_med_name,
+                "\n".join(
+                    f"  {row.path.name}: "
+                    f"{row.absolute_difference_minutes:.2f} min"
+                    for row in med_table.itertuples()
+                ),
+            )
+
+            return "failed"
+
+        print(
+            "Using manually confirmed MED file: "
+            f"{valid_med_table.iloc[0]['path'].name}"
+        )
+
+        print(
+            "Time difference: "
+            f"{valid_med_table.iloc[0]['absolute_difference_minutes']:.2f} "
+            "minutes"
+        )
+
+    else:
+
+        # Standard MED matching rule for all other sessions.
+        valid_med_table = med_table.loc[
+            med_table["absolute_difference_minutes"]
+            < MAX_TIME_DIFFERENCE_MINUTES
+        ].copy()
+
+        if valid_med_table.empty:
+
+            logging.warning(
+                "No MED file occurred within %d minutes of the session.\n"
+                "Session: %s\n"
+                "MED files checked:\n%s",
+                MAX_TIME_DIFFERENCE_MINUTES,
+                dir_path,
+                "\n".join(
+                    f"  {row.path.name}: "
+                    f"{row.absolute_difference_minutes:.2f} min"
+                    for row in med_table.itertuples()
+                ),
+            )
+
+            return "failed"
 
     # Select the MED file closest in time to the recording session.
     closest_index = valid_med_table[
