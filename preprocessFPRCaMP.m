@@ -12,6 +12,14 @@ function [rc_dF_F, rc_zscore, iso_denoised_detrend, rc_fit, fittedIso] = ...
 
 % preprocessFPRCaMP filters and preprocesses RCaMP photometry signals.
 
+%% IRLS motion correction
+% IRLS preprocessing method based on:
+% Keevers, L. J., & Jean-Richard-Dit-Bressel, P. (2025).
+% Obtaining artifact-corrected signals in fiber photometry via
+% isosbestic signals, robust regression, and dF/F calculations.
+% Neurophotonics, 12(2), 025003.
+% https://doi.org/10.1117/1.NPh.12.2.025003
+
 %% Inputs
 %   rc = RCaMP signal vector
 %   iso = isosbestic control signal vector

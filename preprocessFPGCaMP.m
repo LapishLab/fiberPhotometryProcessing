@@ -12,6 +12,14 @@ function [gc_dF_F, gc_zscore, iso_denoised_detrend, gc_fit, fittedIso] = ...
 
 % preprocessFPGCaMP filters and preprocesses GCaMP photometry signals.
 
+%% IRLS motion correction
+% IRLS preprocessing method based on:
+% Keevers, L. J., & Jean-Richard-Dit-Bressel, P. (2025).
+% Obtaining artifact-corrected signals in fiber photometry via
+% isosbestic signals, robust regression, and dF/F calculations.
+% Neurophotonics, 12(2), 025003.
+% https://doi.org/10.1117/1.NPh.12.2.025003
+
 %% Inputs
 %   gc = GCaMP signal vector
 %   iso = isosbestic control signal vector
