@@ -20,7 +20,7 @@ photoData.gc  = photoData.streams.(gcName).data;
 photoData.fs = photoData.streams.(gcName).fs;
 n = numel(photoData.gc);
 start = photoData.streams.(gcName).startTime;
-photoData.tm = linespace(0, n/photoData.fs, n) + start; %time vector
+photoData.tm = linspace(0, n/photoData.fs, n) + start; %time vector
 photoData.cueTm = photoData.epocs.PiSc.onset; 
 photoData.cueOff = photoData.epocs.PiSc.offset;
 end

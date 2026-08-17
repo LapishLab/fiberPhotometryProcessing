@@ -24,7 +24,7 @@ gc_denoised = filtfilt(b, a, gc);
 iso_denoised = filtfilt(b, a, iso);
 
 %% Remove signal rundown
-tm = linespace(0, numel(gc)/fs, numel(gc));
+tm = linspace(0, numel(gc)/fs, numel(gc));
 gc_fit = fit_GcIso_Slopes(gc_denoised, tm, n)';
 gc_denoised_detrend = gc_denoised - gc_fit; 
 iso_fit = fit_GcIso_Slopes(iso_denoised, tm, n)';
