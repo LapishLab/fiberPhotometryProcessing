@@ -1,4 +1,4 @@
-function [gc_dF_F, iso_denoised_detrend, gc_fit] = preprocessFP_GCaMP(gc, iso, fs, tm, noDetMotCorr, n) 
+function [gc_dF_F, iso_denoised_detrend, gc_fit] = preprocessFP_GCaMP(gc, iso, fs, noDetMotCorr, n) 
 
 % preprocessedFP_GCaMP = filter and preprocess GCaMP photometry signals
 
@@ -6,7 +6,6 @@ function [gc_dF_F, iso_denoised_detrend, gc_fit] = preprocessFP_GCaMP(gc, iso, f
 %   gc = GCaMP signal vector
 %   iso = isobestic control signal vector
 %   fs = sampling frequency in Hz
-%   tm = time vector in seconds
 %   noDetMotCorr - Processing option:
 %       0 = detrend and motion-correct the signal
 %       1 = return only the low-pass-filtered GCaMP signal
@@ -25,6 +24,7 @@ gc_denoised = filtfilt(b, a, gc);
 iso_denoised = filtfilt(b, a, iso);
 
 %% Remove signal rundown
+tm = linespace(0, numel(gc)/fs, numel(gc));
 gc_fit = fit_GcIso_Slopes(gc_denoised, tm, n)';
 gc_denoised_detrend = gc_denoised - gc_fit; 
 iso_fit = fit_GcIso_Slopes(iso_denoised, tm, n)';
