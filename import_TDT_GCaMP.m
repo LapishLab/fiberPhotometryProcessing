@@ -17,8 +17,10 @@ isoName = 'x415A';
 gcName  = 'x465A';   
 photoData.iso = photoData.streams.(isoName).data;
 photoData.gc  = photoData.streams.(gcName).data;
-photoData.fs = photoData.streams.(gcName).fs; 
-photoData.tm = 1/photoData.fs : 1/photoData.fs : length(photoData.gc)/photoData.fs; %time vector
+photoData.fs = photoData.streams.(gcName).fs;
+n = numel(photoData.gc);
+start = photoData.streams.(gcName).startTime;
+photoData.tm = linespace(0, n/photoData.fs, n) + start; %time vector
 photoData.cueTm = photoData.epocs.PiSc.onset; 
 photoData.cueOff = photoData.epocs.PiSc.offset;
 end
