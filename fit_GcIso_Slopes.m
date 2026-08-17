@@ -53,6 +53,7 @@ end
 
 [mdl, gof] = fit(t, gc, ft, opts);
 fitResult = feval(mdl, t); 
+fitResult = fitResult(:); % make sure row vector is returned
 
 end
 
