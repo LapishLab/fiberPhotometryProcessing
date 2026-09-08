@@ -29,16 +29,17 @@ clc
 close all
 %% SELECT TEST CONDITION BEFORE RUNNING
 % Choose ONE test condition below:
-%   "Lowest"  = 1 mm
-%   "Mid"     = 0.5 mm
-%   "Highest" = 0.125 mm
+%   "lowest"  = 1 mm
+%   "mid"     = 0.5 mm
+%   "highest" = 0.125 mm
 % Change only the value inside the quotation marks.
-testToRun = "Lowest";
+testToRun = "baseline";
 
 %% Main data directory
 dataRoot = uigetdir; %'C:\Users\leeha\Downloads\LapishLab\MAVRS_data';
 
 %% Test-date definitions
+baselineDates = ["2026-06-29", "2026-07-10", "2026-07-13"];
 lowestDates = [ ...
     "2026-06-30", ...
     "2026-07-01", ...
@@ -56,6 +57,11 @@ highestDates = [ ...
 
 %% Select test condition
 switch lower(string(testToRun))
+    case "baseline"
+        testName = "Baseline Spike";
+        testLabel = "10 mm";
+        testDates = baselineDates;
+        resultFolderName = "Baseline_Spike";
     case "lowest"
         testName = "Lowest Spike";
         testLabel = "1 mm";
