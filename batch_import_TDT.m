@@ -11,12 +11,11 @@ clc
 overwriteExisting = false;
 
 %% Add folders containing TDTbin2mat and your importer
-addpath(genpath( ...
-    'C:\Users\leeha\Downloads\LapishLab\FiberTAC_Codes'))
+% addpath(genpath( ...
+%    'C:\Users\leeha\Downloads\LapishLab\FiberTAC_Codes'))
 
 %% Root folder containing all session folders
-dataRoot = ...
-    'C:\Users\leeha\Downloads\LapishLab\MAVRS_data\Highest Spike (07-03, 07-17)';
+dataRoot = uigetdir; %'C:\Users\leeha\Downloads\LapishLab\MAVRS_data\Highest Spike (07-03, 07-17)';
 
 %% Find all session folders
 sessionFolders = dir(dataRoot);
