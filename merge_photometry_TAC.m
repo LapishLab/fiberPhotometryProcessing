@@ -15,8 +15,7 @@ clc
 
 %% If true, regenerate existing merged files
 overwriteExisting = false;
-dataRoot = ...
-    'C:\Users\leeha\Downloads\LapishLab\MAVRS_data\Lowest Spike (06-30, 07-01, 07-14, 07-15)';
+dataRoot = uigetdir; % 'C:\Users\leeha\Downloads\LapishLab\MAVRS_data\Lowest Spike (06-30, 07-01, 07-14, 07-15)';
 
 %% Synchronization settings
 offsetTolerance = 0.05;  % seconds

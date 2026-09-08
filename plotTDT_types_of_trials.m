@@ -36,8 +36,7 @@ close all
 testToRun = "Lowest";
 
 %% Main data directory
-dataRoot = ...
-    'C:\Users\leeha\Downloads\LapishLab\MAVRS_data';
+dataRoot = uigetdir; %'C:\Users\leeha\Downloads\LapishLab\MAVRS_data';
 
 %% Test-date definitions
 lowestDates = [ ...

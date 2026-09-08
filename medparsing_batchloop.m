@@ -9,10 +9,10 @@ clc
 
 %% If true, regenerate existing parsed files
 overwriteExisting = false;
-addpath(genpath( ...
-    'C:\Users\leeha\Downloads\LapishLab\FiberTAC_Codes\med_handling-master'))
-dataRoot = ...
-    'C:\Users\leeha\Downloads\LapishLab\MAVRS_data\Lowest Spike (06-30, 07-01, 07-14, 07-15)';
+% addpath(genpath( ...
+%     'C:\Users\leeha\Downloads\LapishLab\FiberTAC_Codes\med_handling-master'))
+ dataRoot = uigetdir; % ...
+%     'C:\Users\leeha\Downloads\LapishLab\MAVRS_data\Lowest Spike (06-30, 07-01, 07-14, 07-15)';
 
 %% Find session folders
 sessionFolders = dir(dataRoot);
