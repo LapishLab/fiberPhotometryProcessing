@@ -731,13 +731,13 @@ for c = 1:numel(choiceConditions)
     
     %% Axis limits and ticks
     xLimits = [-5 15];
-    yLimits = [-0.6 0.8];
+    yLimits = [-1 1];
     yRange = ...
         diff(yLimits);
     xlim(xLimits)
     ylim(yLimits)
     xticks(-5:5:15)
-    yticks(-0.6:0.2:0.8)
+    yticks(-1:0.2:1)
     
     %% Trial-phase shading    
     phaseColor = ...
@@ -840,7 +840,7 @@ for c = 1:numel(choiceConditions)
     xlim(xLimits)
     ylim(yLimits)
     xticks(-5:5:15)
-    yticks(-0.6:0.2:0.8)
+    yticks(-1:0.2:1)
     
     %% Labels    
     xlabel( ...
