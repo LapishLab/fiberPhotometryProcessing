@@ -33,7 +33,7 @@ close all
 %   "mid"     = 0.5 mm
 %   "highest" = 0.125 mm
 % Change only the value inside the quotation marks.
-testToRun = "baseline";
+testToRun = "highest";
 
 %% Main data directory
 dataRoot = uigetdir; %'C:\Users\leeha\Downloads\LapishLab\MAVRS_data';
